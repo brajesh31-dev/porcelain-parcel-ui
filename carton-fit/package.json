@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/porcelain-parcel-ui-carton-fit",
+  "version": "1.0.0",
+  "description": "Rotate an item among six axis-aligned orientations. Preview clearance in each axis before committing a valid orientation.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./carton-fit.js",
+  "files": [
+    "carton-fit.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
