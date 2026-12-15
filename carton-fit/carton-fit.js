@@ -33,7 +33,7 @@ const art=`<svg viewBox="0 0 720 390" aria-hidden="true" class="scene">
 <path d="M142 196l221 89v31l-221-92ZM390 286l193-82v29l-193 84Z" fill="url(#clay)" stroke="#9ab8c2"/>
 <path d="M238 245l56 23v16l-56-23Z" fill="#214765" stroke="#9db9c4"/><path d="M247 256l38 15" stroke="#f4eee0" stroke-width="2"/>
 <g class="glint" opacity=".25"><path d="M130 185l248 100 217-92" fill="none" stroke="#fff9d6" stroke-width="3"/><path d="M637 281v22m-11-11h22m-12-8-6 16m-2-14 15 9" fill="none" stroke="#567b9d"/></g>
-<text x="71" y="323" fill="#305979" font-size="11" font-family="monospace">TRAY · ORTHOGRAPHIC PROOF</text></svg>`;
+<text x="71" y="323" fill="#305979" font-size="11" font-family="monospace">TRAY · ISOMETRIC PROOF</text></svg>`;
 const template=`<style>
 :host{display:block;color:#1a3c5b}*{box-sizing:border-box}svg{display:block;width:100%;height:auto;overflow:visible}
 .lid{transform-box:view-box;transform-origin:240px 140px;transition:transform .36s cubic-bezier(.22,.65,.25,1.22)}.cargo{transform-box:view-box;transform-origin:366px 209px;transition:transform .34s .07s cubic-bezier(.18,.6,.27,1.13)}.glint{transition:opacity .23s .19s}.draft .lid{transform:translateY(-7px) rotate(-4deg)}.draft .cargo{transform:translateY(-16px) rotate(2deg)}.locked .glint{opacity:.95}.blocked .cargo{opacity:.64}.blocked .cargo-top{stroke:#a3422c;stroke-dasharray:7 4}
@@ -56,7 +56,7 @@ export class CartonFit extends HTMLElement{
   });
  }
  connectedCallback(){this.#fields();this.#render();}
- disconnectedCallback(){clearTimeout(this.#timer);}
+ disconnectedCallback(){clearTimeout(this.#timer);this.#root.querySelector('svg').classList.remove('locked');}
  get measurements(){return {item:this.#item.slice(),carton:this.#carton.slice()};}
  set measurements({item,carton}){orientations(item,carton);this.#item=item.slice();this.#carton=carton.slice();this.#draft=this.#committed;this.#fields();this.#render();}
  get selected(){return orientations(this.#item,this.#carton)[this.#committed];}
