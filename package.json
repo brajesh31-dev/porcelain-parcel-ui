@@ -1,0 +1,33 @@
+{
+  "name": "@brajesh31-dev/porcelain-parcel-ui",
+  "version": "1.0.0",
+  "description": "Three native dispatch workstation components with original porcelain and indigo instrument art",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": {
+    ".": "./porcelain-parcel-ui.js",
+    "./carton-fit": "./carton-fit/carton-fit.js",
+    "./padding-plan": "./padding-plan/padding-plan.js",
+    "./dimensional-weight": "./dimensional-weight/dimensional-weight.js"
+  },
+  "files": [
+    "porcelain-parcel-ui.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "carton-fit/carton-fit.js",
+    "padding-plan/padding-plan.js",
+    "dimensional-weight/dimensional-weight.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "test:packages": "node tests/packages.mjs",
+    "build": "node tools/build.mjs"
+  }
+}
