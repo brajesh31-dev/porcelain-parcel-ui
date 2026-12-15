@@ -1,6 +1,10 @@
 # Porcelain Parcel UI
 Three packaging instruments built as independent browser-native Web Components, with original porcelain hinges, indigo drawing marks, and a twin-roller weight register.
 
+![Original porcelain dispatch tray on an indigo measurement grid](docs/parcel-banner.svg)
+
+[Live gallery](https://brajesh31-dev.github.io/porcelain-parcel-ui/) · [Versioned downloads](https://github.com/brajesh31-dev/porcelain-parcel-ui/releases)
+
 ## Contents
 - [Try the gallery](#try-the-gallery)
 - [Integrate a control](#integrate-a-control)
@@ -11,7 +15,7 @@ Three packaging instruments built as independent browser-native Web Components, 
 From the checkout, run `python3 -m http.server 4173`, then open the root at `http://localhost:4173`. The gallery mounts all three controls directly. Standalone routes import only their own module. Try selecting **W × L × H** in Carton Fit to see a failed preview, then **H × L × W** for a fitting orientation; neither replaces the selected orientation until you apply it.
 
 ## Integrate a control
-Copy one self-contained JS module and import it. The umbrella exports the classes and helpers for all instruments, or use an independent tarball from a local `npm pack`. The names below are manifest identifiers, not claims of registry publication.
+Copy one self-contained JS module and import it. The umbrella exports the classes and helpers for all instruments, or use an independent tarball from a local `npm pack`. For GitHub Packages, configure `@brajesh31-dev` for `https://npm.pkg.github.com` and authenticate before running `npm install @brajesh31-dev/porcelain-parcel-ui@1.0.0`, or install just one instrument from the table. Keep registry credentials out of the repository.
 
 | Component | Documentation | Local package |
 | --- | --- | --- |
