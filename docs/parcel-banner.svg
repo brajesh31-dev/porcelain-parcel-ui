@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 350" role="img" aria-labelledby="title desc">
+<title id="title">Porcelain Parcel UI</title><desc id="desc">A porcelain dispatch tray under indigo measurement lines</desc>
+<defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#9ab0bd" opacity=".45"/></pattern><linearGradient id="blue" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#4d86a5"/><stop offset="1" stop-color="#183b58"/></linearGradient></defs>
+<rect width="1100" height="350" fill="#f4f5ed" rx="28"/><rect x="24" y="24" width="1052" height="302" fill="url(#grid)" stroke="#9ab0bd" rx="20"/>
+<text x="74" y="83" fill="#30536a" font-family="monospace" font-size="15" letter-spacing="3">THE DISPATCH CABINET / 01</text>
+<text x="71" y="165" fill="#18364d" font-family="Georgia,serif" font-size="69">Porcelain Parcel</text>
+<text x="74" y="217" fill="#30536a" font-family="system-ui,sans-serif" font-size="20">Three instruments for fit, padding and weight</text>
+<path d="M75 274H507M75 264v20M210 269v10M345 269v10M507 264v20" fill="none" stroke="#678da0"/>
+<path d="M620 214l166-58 201 62-155 68z" fill="#d9e6ea" stroke="#183b58" stroke-width="3"/>
+<path d="M620 214v28l213 69v-25zM833 286v25l154-70v-23z" fill="url(#blue)" stroke="#183b58" stroke-width="2"/>
+<path d="M631 209l-26-90 156-59 27 92z" fill="#fcfdf5" stroke="#183b58" stroke-width="3"/>
+<path d="M614 128l144-53 20 69-137 52z" fill="#e0ebec" stroke="#7495a8"/>
+<path d="M700 181l97-33 86 27-97 35zM700 181v42l86 27v-40zM786 210v40l97-34v-41z" fill="url(#blue)" stroke="#183b58" stroke-width="2"/>
+<path d="M698 181l98-34 86 28-96 35z" fill="#dce6e8" stroke="#183b58" stroke-width="2"/>
+<path d="M723 173l88 28" fill="none" stroke="#64899e" stroke-dasharray="4 3"/><circle cx="696" cy="136" r="7" fill="#b97e50"/>
+</svg>
