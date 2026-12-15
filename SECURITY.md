@@ -1,0 +1,2 @@
+# Security
+This kit does not send dimensions or carrier data anywhere. Do not include real tracking numbers, customer details, or carrier login information in bug reports. For security-sensitive findings use an existing private maintainer channel or repository private vulnerability reporting if enabled; share a sanitized demonstration and the version or commit first. Browser calculation support does not establish safe packaging or shipping eligibility. The local test run does not establish a hosted repository scan result.
