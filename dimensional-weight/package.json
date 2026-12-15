@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/porcelain-parcel-ui-dimensional-weight",
+  "version": "1.0.0",
+  "description": "Enter two divisors and compare volume weight with actual mass. This does not quote a carrier rate.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./dimensional-weight.js",
+  "files": [
+    "dimensional-weight.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
