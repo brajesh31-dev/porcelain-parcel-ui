@@ -115,24 +115,30 @@ try{
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-  const tap=async selector=>{
-   await run(`el(${JSON.stringify(selector)}).scrollIntoView({block:'center'});`);await delay(110);
-   const pos=await run(`(()=>{const r=el(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+  const tapCases=Object.freeze({
+    cancel:["el('.cancel').scrollIntoView({block:'center'})","(()=>{const r=el('.cancel').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"],
+    commit:["el('.commit').scrollIntoView({block:'center'})","(()=>{const r=el('.commit').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"],
+    padding:["el('.padY').scrollIntoView({block:'center'})","(()=>{const r=el('.padY').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"],
+    divisor:["el('[data-key=divisorA]').scrollIntoView({block:'center'})","(()=>{const r=el('[data-key=divisorA]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"]
+  });
+  const tap=async name=>{
+   const [scroll,measure]=tapCases[name];await run(scroll);await delay(110);
+   const pos=await run(measure);
    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...pos,id:0}]});
    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(90);
   };
   await isolate('carton-fit');
-  await orient(4);await tap('.cancel');
+  await orient(4);await tap('cancel');
   assert.equal(await run('widget.preview.index'),0);
-  await orient(4);await tap('.commit');
+  await orient(4);await tap('commit');
   assert.equal(await run('widget.selected.index'),4);
   assert.equal(await run("getComputedStyle(el('.lid')).transitionDuration"),'0s');
-  await isolate('padding-plan');await tap('.padY');
+  await isolate('padding-plan');await tap('padding');
   assert.equal(await run("panel.activeElement===el('.padY')"),true);
   await key('ArrowDown','ArrowDown',40);
   assert.deepEqual(await run('widget.result.footprint'),[210,142]);
   assert.equal(await run("getComputedStyle(el('.padding')).transitionDuration"),'0s');
-  await isolate('dimensional-weight');await tap('[data-key=divisorA]');
+  await isolate('dimensional-weight');await tap('divisor');
   assert.equal(await run("panel.activeElement===el('[data-key=divisorA]')"),true);
   await key('ArrowUp','ArrowUp',38);
   assert.equal(await run('widget.result.options[0].divisor'),5001);
