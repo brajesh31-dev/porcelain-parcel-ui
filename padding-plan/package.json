@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/porcelain-parcel-ui-padding-plan",
+  "version": "1.0.0",
+  "description": "Calculate a centered padded footprint and maximum equal padding on two axes. Exact allowances are shown even when the proof layer overflows.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./padding-plan.js",
+  "files": [
+    "padding-plan.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
